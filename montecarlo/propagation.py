@@ -4,6 +4,24 @@ from collections.abc import Callable
 N_SAMPLES = 5
 
 def error_distribution (inputs: list[tuple], func: Callable, rng_seed) -> None:
+    ''' Return a distribution of the function values based on the statistical error
+    in the input values, using the Montecarlo method.
+
+    inputs - specifies the error distribution for each variable. The following
+            options are allowed:
+
+            ("constant", constant: float) - specifies a constant distribution
+
+            ("normal", mu: float, sigma: float) - specifies a normal distribution
+
+            ("poisson", lambda: float) - a poisson distribution
+
+            ("empirical", ...) - a custom hardcoded distribution
+
+    func - Callable to parse input values through and find a distribution for
+
+    rng_seed - random number generator seed for reproducibility'''
+
     rng = np.random.default_rng(rng_seed)
 
     samples = []
