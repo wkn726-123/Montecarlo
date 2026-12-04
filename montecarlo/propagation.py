@@ -1,7 +1,7 @@
 import numpy as np
 from collections.abc import Callable
 
-N_SAMPLES = 5
+N_SAMPLES = 10_000
 
 def error_distribution (inputs: list[tuple], func: Callable, rng_seed) -> None:
     ''' Return a distribution of the function values based on the statistical error
@@ -38,7 +38,7 @@ def error_distribution (inputs: list[tuple], func: Callable, rng_seed) -> None:
                 mu = input[1]
                 sigma = input[2]
 
-                dist = rng.normal(mu, sigma, N_SAMPLES)
+                dist = rng.normal(loc=mu, scale=sigma, size=N_SAMPLES)
             case "constant":
                 constant = input[1]
 
