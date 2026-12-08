@@ -18,6 +18,8 @@ def error_distribution (inputs: list[tuple], func: Callable, rng_seed) -> None:
 
             ("empirical", ...) - a custom hardcoded distribution
 
+            ("uniform", low: float, high: float) - a uniform distribution over a range
+
     func - Callable to parse input values through and find a distribution for
 
     rng_seed - random number generator seed for reproducibility'''
@@ -46,6 +48,11 @@ def error_distribution (inputs: list[tuple], func: Callable, rng_seed) -> None:
                 dist.fill(constant)
             case "empirical":
                 dist = input[1:]
+            case "uniform":
+                low = input[1]
+                high = input[2]
+
+                dist = np.random.uniform(low=low, high=high, size=N_SAMPLES)
             case _:
                 print("Invalid input type: ‘", input[0], "‘")
 
