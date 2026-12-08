@@ -1,9 +1,7 @@
 import numpy as np
 from collections.abc import Callable
 
-N_SAMPLES = 10_000
-
-def error_distribution (inputs: list[tuple], func: Callable, rng_seed) -> None:
+def error_distribution (inputs: list[tuple], func: Callable, rng_seed: int, N_SAMPLES: int = 10_000) -> None:
     ''' Return a distribution of the function values based on the statistical error
     in the input values, using the Montecarlo method.
 
