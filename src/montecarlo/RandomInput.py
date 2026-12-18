@@ -1,5 +1,5 @@
 import numpy as np
 
-class InputDist:
+class RandomInput:
     def sample(self, rng: np.random.Generator) -> float:
         ...

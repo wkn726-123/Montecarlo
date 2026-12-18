@@ -2,9 +2,9 @@ import numpy as np
 from collections.abc import Callable
 from typing import Any
 
-from montecarlo.InputDist import InputDist
+from montecarlo.RandomInput import RandomInput
 
-class Model(InputDist):
+class Model(RandomInput):
     def __init__(self, model: Callable[[np.random.Generator], Any]) -> None:
         ''' Blueprint Distribution
 
@@ -15,7 +15,7 @@ class Model(InputDist):
     def sample(self, rng: np.random.Generator) -> float:
         return self.model(rng)
 
-class Constant(InputDist):
+class Constant(RandomInput):
     def __init__(self, constant: float) -> None:
         ''' Constant Distribution
 
@@ -26,7 +26,7 @@ class Constant(InputDist):
     def sample(self, rng: np.random.Generator) -> float:
         return self.constant
 
-class Empirical(InputDist):
+class Empirical(RandomInput):
     def __init__(self, observations: tuple[float]):
         ''' Empirical Distribution
 
@@ -37,7 +37,7 @@ class Empirical(InputDist):
     def sample(self, rng: np.random.Generator) -> float:
         return rng.choice(self.observations)
 
-class Normal(InputDist):
+class Normal(RandomInput):
     def __init__(self, mu: float, sigma: float) -> None:
         ''' Normal Distribution
 
@@ -51,7 +51,7 @@ class Normal(InputDist):
     def sample(self, rng: np.random.Generator) -> float:
         return rng.normal(self.mu, self.sigma)
 
-class Uniform(InputDist):
+class Uniform(RandomInput):
     def __init__(self, low: float, high: float) -> None:
         ''' Uniform Distribution
 
@@ -65,7 +65,7 @@ class Uniform(InputDist):
     def sample(self, rng: np.random.Generator) -> float:
         return rng.uniform(self.low, self.high)
 
-class Poisson(InputDist):
+class Poisson(RandomInput):
     def __init__(self, lam: float) -> None:
         ''' Poisson Distribution
 
