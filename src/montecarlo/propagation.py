@@ -1,7 +1,7 @@
 import numpy as np
 from collections.abc import Callable
 
-from montecarlo.RandomInput import RandomInput
+from montecarlo.kinds import RandomInput
 
 def error_distribution (inputs: list[RandomInput], func: Callable, rng_seed: int) -> None:
     ''' Return a distribution of the function values based on the statistical error

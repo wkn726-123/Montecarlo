@@ -2,7 +2,9 @@ import numpy as np
 from collections.abc import Callable
 from typing import Any
 
-from montecarlo.RandomInput import RandomInput
+class RandomInput:
+    def sample(self, rng: np.random.Generator) -> float:
+        ...
 
 class Model(RandomInput):
     def __init__(self, model: Callable[[np.random.Generator], Any]) -> None:

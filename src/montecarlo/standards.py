@@ -1,6 +1,6 @@
 import numpy as np
 
-from montecarlo.RandomInput import RandomInput
+from montecarlo.kinds import RandomInput
 
 class Normal(RandomInput):
     def __init__(self, mu: float, sigma: float) -> None:
