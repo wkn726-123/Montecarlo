@@ -33,7 +33,7 @@ def error_distribution (inputs: list[tuple], func: Callable, rng_seed: int, N_SA
             case "poisson":
                 lambda_ = input[1]
 
-                dist = np.random.poisson(lambda_, N_SAMPLES)
+                dist = rng.poisson(lambda_, N_SAMPLES)
             case "normal":
                 mu = input[1]
                 sigma = input[2]
@@ -50,7 +50,7 @@ def error_distribution (inputs: list[tuple], func: Callable, rng_seed: int, N_SA
                 low = input[1]
                 high = input[2]
 
-                dist = np.random.uniform(low=low, high=high, size=N_SAMPLES)
+                dist = rng.uniform(low=low, high=high, size=N_SAMPLES)
             case _:
                 print("Invalid input type: ‘", input[0], "‘")
 
